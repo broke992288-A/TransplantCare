@@ -1,10 +1,8 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-
 // The service worker copy table is a plain script that assigns onto `self`.
-// Load it with a stubbed scope so the resolver can be exercised directly.
-const source = readFileSync(resolve(process.cwd(), "public/push-texts.js"), "utf8");
+// Import it as raw text and run it with a stubbed scope so the resolver can be
+// exercised directly in Node.
+import source from "../../public/push-texts.js?raw";
 
 type PushText = { title: string; body: string; lang: string; kind: string };
 type Scope = {
