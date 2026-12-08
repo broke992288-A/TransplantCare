@@ -25,6 +25,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           created_at?: string
@@ -121,6 +123,7 @@ export type Database = {
           warning_max: number | null
           warning_min: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           critical_max?: number | null
@@ -178,6 +181,7 @@ export type Database = {
           plan: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assessment?: string | null
           created_at?: string
@@ -220,6 +224,7 @@ export type Database = {
           unit: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           country: string
           created_at?: string
@@ -288,6 +293,7 @@ export type Database = {
           urea: number | null
           uric_acid: number | null
         }
+        ComputedFields: never
         Insert: {
           albumin?: number | null
           alp?: number | null
@@ -404,6 +410,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_lab_id?: string | null
           created_at?: string
@@ -464,6 +471,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           conversion_applied?: Json | null
@@ -521,6 +529,7 @@ export type Database = {
           taken: boolean
           taken_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -571,6 +580,7 @@ export type Database = {
           patient_id: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_by: string
           created_at?: string
@@ -629,6 +639,7 @@ export type Database = {
           start_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -685,17 +696,18 @@ export type Database = {
           failed_count: number
           id: string
           notification_type: string
-          payload: Json
+          payload: NonNullable<Json>
           sent_count: number
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dedupe_key: string
           failed_count?: number
           id?: string
           notification_type: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sent_count?: number
           target_user_id?: string | null
         }
@@ -705,7 +717,7 @@ export type Database = {
           failed_count?: number
           id?: string
           notification_type?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           sent_count?: number
           target_user_id?: string | null
         }
@@ -735,6 +747,7 @@ export type Database = {
           title: string
           transplant_phase: string | null
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           acknowledged_by?: string | null
@@ -828,6 +841,7 @@ export type Database = {
           id: string
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -885,6 +899,7 @@ export type Database = {
           transplant_number: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_doctor_id?: string | null
           biopsy_result?: string | null
@@ -952,21 +967,22 @@ export type Database = {
           created_at: string
           endpoint: string
           id: string
-          subscription: Json
+          subscription: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
           id?: string
-          subscription: Json
+          subscription: NonNullable<Json>
           user_id: string
         }
         Update: {
           created_at?: string
           endpoint?: string
           id?: string
-          subscription?: Json
+          subscription?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -990,6 +1006,7 @@ export type Database = {
           trend_flags: Json | null
           verified_by_clinician: boolean
         }
+        ComputedFields: never
         Insert: {
           algorithm_version?: string | null
           alt?: number | null
@@ -1057,6 +1074,7 @@ export type Database = {
           transplant_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           donor_blood_type?: string | null
@@ -1100,6 +1118,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1128,7 +1147,7 @@ export type Database = {
         Args: { _patient_id: string; _window_days?: number }
         Returns: Json
       }
-      detect_missing_labs: { Args: never; Returns: Json }
+      detect_missing_labs: { Args: Record<PropertyKey, never>; Returns: Json }
       ensure_patient_has_active_schedule: {
         Args: { _patient_id: string }
         Returns: undefined
