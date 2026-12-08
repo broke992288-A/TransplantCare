@@ -4,3 +4,4 @@ MCP server tools live in src/lib/mcp with OAuth client-claim validation and call
 Browser tools use use-webmcp-tool in the visible screen owner with shared UI guards and static telemetry; keep them separate from remote MCP to preserve session and visibility boundaries.
 OAuth login and signup preserve validated same-origin return paths so authorization requests survive authentication without open redirects.
 Self-registration may reuse only a patient record already linked to the caller; phone numbers are contact data, not proof of medical-record ownership.
+- Push notification language is chosen once by the user (PushLanguagePrompt) and stored in Cache Storage `push-prefs` → `/__push-lang`, which the service worker reads; service workers cannot read localStorage.

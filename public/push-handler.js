@@ -7,6 +7,16 @@
 // the kind token (see push-texts.js); only the routing URL is taken from the
 // payload, and only when it is a same-origin relative path.
 
+/** Language the user picked in the app (src/lib/pushLanguage.ts writes it). */
+function readStoredPushLang() {
+  if (typeof caches === "undefined") return Promise.resolve(null);
+  return caches
+    .open("push-prefs")
+    .then((cache) => cache.match("/__push-lang"))
+    .then((res) => (res ? res.text() : null))
+    .catch(() => null);
+}
+
 /** Only same-origin app paths may be opened from a notification. */
 function safeTargetUrl(value) {
   if (typeof value !== "string") return "/";
@@ -41,7 +51,9 @@ self.addEventListener("push", (event) => {
     // keep defaults
   }
 
-  const text = self.resolvePushText(kind, lang);
+  event.waitUntil(
+    readStoredPushLang().then((stored) => {
+      const text = self.resolvePushText(kind, stored || lang);
 
   const options = {
     body: text.body,
@@ -54,7 +66,9 @@ self.addEventListener("push", (event) => {
     data: { url },
   };
 
-  event.waitUntil(self.registration.showNotification(text.title, options));
+      return self.registration.showNotification(text.title, options);
+    }),
+  );
 });
 
 self.addEventListener("notificationclick", (event) => {

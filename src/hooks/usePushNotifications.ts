@@ -172,6 +172,8 @@ export function usePushNotifications() {
         return;
       }
 
+      window.dispatchEvent(new Event("push-permission-granted"));
+
       // VitePWA owns SW registration. Just wait for it to become ready.
       const registration = await navigator.serviceWorker.ready;
 

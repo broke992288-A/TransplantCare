@@ -10,6 +10,7 @@ import { useRealtimeInvalidation } from "@/hooks/useRealtimeInvalidation";
 import { useSessionTimeout } from "@/hooks/useSessionTimeout";
 import { LanguageProvider } from "@/hooks/useLanguage";
 import { ErrorBoundary } from "@/components/features/ErrorBoundary";
+import PushLanguagePrompt from "@/components/features/PushLanguagePrompt";
 import { RouteErrorBoundary } from "@/components/features/RouteErrorBoundary";
 import { handleError } from "@/utils/errorHandler";
 
@@ -125,6 +126,7 @@ const App = () => (
         <BrowserRouter>
           <AuthProvider>
             <RealtimeProvider>
+            <PushLanguagePrompt />
             <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/login" element={<Login />} />

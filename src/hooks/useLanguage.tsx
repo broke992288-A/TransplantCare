@@ -2494,6 +2494,9 @@ const supplemental: Record<string, Record<Language, string>> = {
   "add.phone": { en: "Phone", ru: "Телефон", uz: "Telefon" },
   "reports.labResults": { en: "Lab results", ru: "Результаты анализов", uz: "Tahlil natijalari" },
   "reports.total": { en: "Total", ru: "Всего", uz: "Jami" },
+  "pushLang.title": { en: "Notification language", ru: "Язык уведомлений", uz: "Bildirishnoma tili" },
+  "pushLang.description": { en: "Choose the language for your notifications.", ru: "Выберите язык ваших уведомлений.", uz: "Bildirishnomalar qaysi tilda kelsin?" },
+  "pushLang.change": { en: "Notification language", ru: "Язык уведомлений", uz: "Bildirishnoma tili" },
   "role.contactAdmin": { en: "Contact an administrator for a doctor, support or admin role.", ru: "Для роли врача, поддержки или администратора обратитесь к администратору.", uz: "Shifokor, yordamchi yoki administrator roli uchun administrator bilan bog'laning." },
 };
 for (const [key, entry] of Object.entries(supplemental)) {
