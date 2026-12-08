@@ -45,3 +45,9 @@
 
 ## Infrastructure & compliance audit (uploaded brief, read-only)
 - [x] Full audit report delivered: TransplantCare-infratuzilma-auditi-2026-10-30.md (no code changes)
+
+## Push bildirishnoma tekshiruvi (2026-12-08)
+- [x] Notification copy now localized UZ/RU/EN from a kind token; no clinical values on the lock screen
+- [x] Notification click now opens the intended app page (data.url), guarded to same-origin paths
+- [x] Real send verified: 2 delivered / 1 expired (410) auto-cleaned; tests 205/205, lint, typecheck, build OK; send-push + auto-notify deployed
+- [ ] Firefox/Safari real subscriptions still untested (only Chrome present); needs user to enable notifications there
