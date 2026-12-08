@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
 import source from "../../supabase/functions/auto-notify/index.ts?raw";
+// The signed sender moved into the shared module; the reliability guarantees
+// below now live there rather than inline in auto-notify.
+import webpushSource from "../../supabase/functions/_shared/webpush.ts?raw";
 
 /**
  * Regression tests for the auto-notify 503 root cause and reliability rules.
@@ -46,13 +49,13 @@ describe("auto-notify — idempotency and cleanup", () => {
   });
 
   it("keeps 404/410 push endpoint cleanup", () => {
-    expect(source).toMatch(/status === 404 \|\| status === 410/);
+    expect(webpushSource).toMatch(/status === 404 \|\| status === 410/);
     expect(source).toMatch(/from\("push_subscriptions"\)\s*\.delete\(\)/);
   });
 
   it("retries at most once for transient failures", () => {
-    // Exactly one backoff sleep + one extra postOnce inside sendPush.
-    expect((source.match(/setTimeout\(r, 500\)/g) ?? []).length).toBe(1);
-    expect((source.match(/postOnce\(endpoint, payload\)/g) ?? []).length).toBe(2);
+    // Exactly one backoff sleep + one extra attempt inside the shared sender.
+    expect((webpushSource.match(/setTimeout\(r, 500\)/g) ?? []).length).toBe(1);
+    expect((webpushSource.match(/await attempt\(\)/g) ?? []).length).toBe(2);
   });
 });

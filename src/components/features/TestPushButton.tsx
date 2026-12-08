@@ -76,6 +76,7 @@ export default function TestPushButton() {
           title: t("testPush.testTitle"),
           body: t("testPush.testBody"),
           url: "/patient/home",
+          kind: "test",
         }),
       });
 

@@ -40,7 +40,8 @@ export default defineConfig(({ mode }) => ({
         ],
         maximumFileSizeToCacheInBytes: 1.5 * 1024 * 1024,
         // Inject our push notification handler into the generated service worker.
-        importScripts: ["push-handler.js"],
+        // push-texts.js must load first: push-handler.js uses its copy resolver.
+        importScripts: ["push-texts.js", "push-handler.js"],
         clientsClaim: true,
         skipWaiting: true,
         runtimeCaching: [

@@ -80,6 +80,8 @@ async function sendPush(
   userIds: string[],
   title: string,
   body: string,
+  kind = "default",
+  url = "/",
 ) {
   if (userIds.length === 0) return { sent: 0, failed: 0, endpoints: 0, byBrowser: emptyCounts() };
   const byBrowser = emptyCounts();
@@ -102,7 +104,7 @@ async function sendPush(
   const payload = JSON.stringify({
     title,
     body,
-    data: {},
+    data: { kind, url },
     timestamp: new Date().toISOString(),
   });
 
@@ -181,6 +183,8 @@ async function handleCriticalAlerts(supabase: SC) {
       [doctorId],
       `🔴 Критик огоҳлантириш (${bucket.messages.length})`,
       bucket.messages.slice(0, 3).join("\n"),
+      "critical_alert",
+      "/alerts",
     );
     await recordResult(supabase, dedupeKey, result.sent, result.failed);
     totalSent += result.sent;
@@ -231,6 +235,8 @@ async function handleLabReminders(supabase: SC) {
       [userId],
       "🔬 Таҳлил эслатмаси",
       "Сизда навбатдаги лаборатория таҳлили кутилмоқда. Илтимос, вақтида топширинг.",
+      "lab_reminder",
+      "/patient/home",
     );
     await recordResult(supabase, dedupeKey, result.sent, result.failed);
     sent += result.sent;
@@ -276,6 +282,8 @@ async function handleMedReminders(supabase: SC) {
       [userId],
       "💊 Дори эслатмаси",
       "Бугунги дориларингизни қабул қилишни унутманг!",
+      "med_reminder",
+      "/patient/home",
     );
     await recordResult(supabase, dedupeKey, result.sent, result.failed);
     sent += result.sent;

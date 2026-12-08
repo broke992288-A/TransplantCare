@@ -1,28 +1,50 @@
-// Push notification handler — imported by VitePWA-generated service worker via workbox.importScripts
+// Push notification handler — imported by the VitePWA-generated service worker
+// via workbox.importScripts (push-texts.js must be imported first).
 // Lives in /public so its URL is stable: /push-handler.js
-/* eslint-disable no-undef */
+//
+// PHI-safe: the notification never renders the server-supplied title or body.
+// Those can contain patient names or lab values. Copy is resolved locally from
+// the kind token (see push-texts.js); only the routing URL is taken from the
+// payload, and only when it is a same-origin relative path.
 
-// PHI-safe: notification body/title contain NO patient names, lab values, or diagnoses.
-// Only generic clinical prompts are allowed. Routing URL is read from payload but never rendered.
-const SAFE_TITLE = "TransplantCare";
-const SAFE_BODY = "New result requires review";
+/** Only same-origin app paths may be opened from a notification. */
+function safeTargetUrl(value) {
+  if (typeof value !== "string") return "/";
+  if (!value.startsWith("/") || value.startsWith("//")) return "/";
+  return value;
+}
 
 self.addEventListener("push", (event) => {
   let url = "/";
   let tag = "transplantcare-notification";
+  let kind = "default";
+  let lang = null;
 
   try {
     if (event.data) {
       const parsed = event.data.json();
-      if (parsed && typeof parsed.url === "string") url = parsed.url;
-      if (parsed && typeof parsed.tag === "string") tag = parsed.tag;
+      if (parsed && typeof parsed === "object") {
+        const data =
+          parsed.data && typeof parsed.data === "object" ? parsed.data : {};
+        // Current senders nest routing under `data`; older payloads put it at the
+        // top level, so both shapes are accepted.
+        url = safeTargetUrl(
+          typeof data.url === "string" ? data.url : parsed.url,
+        );
+        if (typeof data.tag === "string") tag = data.tag;
+        else if (typeof parsed.tag === "string") tag = parsed.tag;
+        if (typeof data.kind === "string") kind = data.kind;
+        if (typeof data.lang === "string") lang = data.lang;
+      }
     }
   } catch (_) {
-    // ignore — keep defaults
+    // keep defaults
   }
 
+  const text = self.resolvePushText(kind, lang);
+
   const options = {
-    body: SAFE_BODY,
+    body: text.body,
     icon: "/pwa-icon-192.png",
     badge: "/pwa-icon-192.png",
     vibrate: [200, 100, 200],
@@ -32,12 +54,14 @@ self.addEventListener("push", (event) => {
     data: { url },
   };
 
-  event.waitUntil(self.registration.showNotification(SAFE_TITLE, options));
+  event.waitUntil(self.registration.showNotification(text.title, options));
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || "/";
+  const targetUrl = safeTargetUrl(
+    event.notification.data && event.notification.data.url,
+  );
 
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
@@ -54,7 +78,7 @@ self.addEventListener("notificationclick", (event) => {
       }
       if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
       return null;
-    })
+    }),
   );
 });
 
@@ -77,6 +101,6 @@ self.addEventListener("pushsubscriptionchange", (event) => {
       } catch (e) {
         // swallow — client will detect on next subscribe call
       }
-    })()
+    })(),
   );
 });

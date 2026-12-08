@@ -147,7 +147,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const { user_ids, title, body: messageBody, data: notifData, url } = await req.json();
+    const { user_ids, title, body: messageBody, data: notifData, url, kind } = await req.json();
 
     if (!Array.isArray(user_ids) || user_ids.length === 0 || !title) {
       return new Response(
@@ -204,7 +204,11 @@ Deno.serve(async (req: Request) => {
     const payload = JSON.stringify({
       title,
       body: messageBody ?? "",
-      data: { ...(notifData ?? {}), url: url ?? "/" },
+      data: {
+        ...(notifData ?? {}),
+        url: url ?? "/",
+        kind: typeof kind === "string" && kind ? kind : "default",
+      },
       timestamp: new Date().toISOString(),
     });
 

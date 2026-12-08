@@ -100,6 +100,7 @@ export default function AddDoctorNoteDialog({ patientId }: Props) {
               title: t("notes.pushTitle"),
               body: bodyText || t("notes.pushFallback"),
               url: "/patient/home",
+              kind: "doctor_note",
             },
           });
         }
